@@ -1,0 +1,15 @@
+{
+  "apiType": "stageMode",
+  "buildOption": {
+    // Every .so staged in entry/libs/arm64-v8a is packed into the HAP verbatim
+    // (OHOS refuses dlopen() of a .so that did not arrive inside the signed HAP).
+    "nativeLib": { "collectAllLibs": true, "debugSymbol": { "strip": true } },
+    "externalNativeOptions": {
+      "path": "./src/main/cpp/CMakeLists.txt",
+      "arguments": "-DOHOS_STL=c++_static",
+      "cppFlags": "",
+      "abiFilters": ["arm64-v8a"]
+    }
+  },
+  "targets": [{ "name": "default" }]
+}

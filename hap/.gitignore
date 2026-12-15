@@ -1,0 +1,8 @@
+.hvigor/
+.cxx/
+build/
+node_modules/
+oh_modules/
+local.properties
+entry/libs/arm64-v8a/*.so
+!entry/libs/arm64-v8a/.gitkeep

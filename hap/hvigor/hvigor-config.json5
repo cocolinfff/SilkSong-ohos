@@ -1,0 +1,9 @@
+{
+  // The hvigor project model, not the SDK version -- hvigor 6.21.x accepts 6.0.1.
+  "modelVersion": "6.0.1",
+  "dependencies": {},
+  "execution": {},
+  "logging": {},
+  "debugging": {},
+  "nodeOptions": {}
+}

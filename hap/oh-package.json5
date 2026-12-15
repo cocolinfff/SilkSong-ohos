@@ -1,0 +1,8 @@
+{
+  "modelVersion": "6.0.1",
+  "name": "silksong-neon-m1",
+  "version": "0.1.0",
+  "description": "SilkSong-Neon M1 surface probe HAP",
+  "dependencies": {},
+  "devDependencies": {}
+}

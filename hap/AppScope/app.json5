@@ -1,0 +1,10 @@
+{
+  "app": {
+    "bundleName": "com.silksong.ohos",
+    "vendor": "silksong-neon",
+    "versionCode": 1,
+    "versionName": "0.3.0-m3",
+    "icon": "$media:app_icon",
+    "label": "$string:app_name"
+  }
+}

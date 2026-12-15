@@ -1,0 +1,79 @@
+# ---------------------------------------------------------------------------
+# SilkSong-Neon .gitignore
+#
+# BYOF: this repository contains only original code, shims and scripts.
+# No Team Cherry game assets, no Unity proprietary binaries, no signing
+# material and no personal device secrets are ever committed.
+# ---------------------------------------------------------------------------
+
+# Downloaded / extracted dependencies and reference checkouts
+cache/
+refs/
+depot/
+work/
+
+# Build outputs, staged payloads and scratch data
+build/
+hap/node_modules/
+hap/oh_modules/
+hap/.hvigor/
+hap/.cxx/
+hap/**/build/
+hap/local.properties
+native/shim/out/
+native/host/out/
+__pycache__/
+*.py[cod]
+*.o
+*.obj
+*.pch
+*.so
+*.a
+
+# Native payloads staged into the HAP by scripts/stage_m1a.py
+hap/entry/libs/arm64-v8a/*.so
+!hap/entry/libs/arm64-v8a/.gitkeep
+
+# App icon set extracted from the user's own Steam copy by scripts/extract_icon.py
+# (Team Cherry artwork — regenerated locally, never committed)
+hap/AppScope/resources/base/media/app_icon.png
+hap/entry/src/main/resources/base/media/app_icon.png
+hap/entry/src/main/resources/base/media/icon.png
+hap/entry/src/main/resources/base/media/foreground.png
+hap/entry/src/main/resources/base/media/background.png
+hap/entry/src/main/resources/base/media/layered_image.json
+
+# Large / copyrighted / downloaded archives (never committed)
+*.pkg
+*.tar.xz
+*.tgz
+*.zip
+*.7z
+*.hap
+*.apk
+*.app
+*.bundle
+*.dll
+*.exe
+
+# Signing material, profiles and secrets
+*.p7b
+*.cer
+*.p12
+*.keystore
+*.jks
+*.pem
+*.key
+hsl.env
+*.env
+*.env.*
+LOCAL_NOTES.md
+
+# Logs and editor / OS junk
+*.log
+*.err
+*.tmp
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
