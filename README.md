@@ -1,9 +1,10 @@
 <div align="center">
 
-# SilkSong-Neon
+# SilkSong-ohos
 
 **《空洞骑士：丝之歌》（Hollow Knight: Silksong）HarmonyOS PC 原生 AOT 移植**
 
+[![GitHub Release](https://img.shields.io/github/v/release/cocolinfff/SilkSong-ohos?style=flat-square&label=Releases)](https://github.com/cocolinfff/SilkSong-ohos/releases/latest)
 [![HarmonyOS PC](https://img.shields.io/badge/HarmonyOS%20PC-ARM64%20%7C%20API%2026-0A59F7?style=flat-square)]()
 [![Native AOT](https://img.shields.io/badge/IL2CPP-100%25%20AOT%20%7C%20-O2-2EA043?style=flat-square)]()
 [![Vulkan](https://img.shields.io/badge/Vulkan-Native%20vkCreateSurfaceOHOS-ED3F3F?style=flat-square)]()
@@ -131,12 +132,55 @@ SilkSong-Neon 将 Unity 6000.0.61f1 的《丝之歌》PC 版完整移植到 Harm
 
 ## 如何快速玩到游戏（Quick Start）
 
-> **前置条件**：你拥有**正版 Steam《Hollow Knight: Silksong》**；一台已开启「无线调试」的
-> HarmonyOS PC（`arm64-v8a`）；以及一台装有 Windows 11、DevEco Studio（API 26 SDK）、
-> .NET 8 SDK、Python 3.10+ 与 PowerShell 的构建电脑（磁盘预留约 20 GB，设备预留 ≥ 11 GB）。
-> 仓库本身**不包含任何游戏资源**，以下命令全部在你的本机从正版副本生成。
+### 方案 A：极简 3 步开玩（推荐 · 直接使用 Release 预编译包）
 
-按顺序复制执行这 5 步即可：
+> **免装 DevEco Studio、免下载 Unity、免 6 分钟 C++ 编译！**
+> 只需要：**正版 Steam《Hollow Knight: Silksong》** + 一台已开启无线调试的 HarmonyOS PC + Windows 电脑（需 .NET 8 SDK 与 Python 3.10+）+ **[HoKit](https://github.com/yabi-zzh/HoKit)** 自签名工具。
+
+#### 1. 下载 Release 并签名安装 HAP
+从 [Releases (`v0.1.0`)](https://github.com/cocolinfff/SilkSong-ohos/releases/latest) 下载两个文件：
+- **`silksong-ohos-v0.1.0-unsigned.hap`**（~198 MB，含原版图标、60fps Vulkan 引擎、`-O2` AOT、OHAudio、AVCodec 过场解码、持久化设置）
+- **`data.apk`**（~65 MB，含元数据与重定向配置，**不是安卓安装包，无需安装**）
+
+用 **[HoKit](https://github.com/yabi-zzh/HoKit)** 对 `silksong-ohos-v0.1.0-unsigned.hap` 完成个人调试签名并安装到你的鸿蒙 PC（桌面上会出现原版大黄蜂图标「空洞骑士：丝之歌」）。
+
+#### 2. 拉取正版 Steam Linux 资源并执行 Vulkan 手术
+在 Steam 客户端按 `Win+R` 输入 `steam://open/console` 打开控制台，下载 Linux Depot（自带原生 Vulkan Shader）：
+
+```text
+download_depot 1030300 1030303
+```
+
+克隆本仓库后，执行资源手术（仅需 ~2 分钟，不修改 Steam 原目录）并将 `data.apk` 与手术后的 2,226 个 Vulkan Bundle 推入鸿蒙 PC 沙盒：
+
+```powershell
+# 1) 对正版 Linux Depot 做 Vulkan Shader 手术
+powershell -ExecutionPolicy Bypass -File scripts\m2_surgery.ps1 -DepotDir "C:\Program Files (x86)\Steam\steamapps\content\app_1030300\depot_1030303"
+
+# 2) 指定你的鸿蒙 PC 无线调试 IP:端口，推送 data.apk 与游戏资源
+$env:OHOS_DEVICE = "<DEVICE_IP>:<PORT>"
+hdc -t $env:OHOS_DEVICE file send -b com.silksong.ohos path\to\data.apk data/storage/el2/base/files/silksong/data.apk
+python -I scripts\m2_push_assets.py push --bundle com.silksong.ohos
+```
+
+#### 3. 点击桌面图标 60fps 开玩（可选：一键导入你的 Steam 存档）
+直接在鸿蒙 PC 桌面点击 **「空洞骑士：丝之歌」** 图标即可原生 60fps 开玩！
+如需无缝继承你的 PC Steam 存档（零格式转换）或调整渲染倍率：
+
+```powershell
+# 查看本机 Steam 存档并一键导入鸿蒙 PC
+python -I scripts\sync_save.py list
+python -I scripts\sync_save.py import <SteamID> --with-restore-points
+
+# 动态调节渲染倍率（默认 0.5 稳态 60fps，支持 0.25 ~ 1.0）
+python -I scripts\deploy_all.py --set-scale 0.5
+```
+
+---
+
+### 方案 B：从零完整自编译（开发者 / 进阶）
+
+> 如果希望 100% 自己从源码编译全部 Shim、`libil2cpp.so` 与 HAP，需额外安装 DevEco Studio（API 26 SDK）并按以下 5 步执行：
 
 ### Step 1：准备正版资源（Steam Linux Depot + 原版图标）
 
